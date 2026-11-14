@@ -1,30 +1,33 @@
 # Portfolio — Yipenè Ange Cenacle BADO
 
-Portfolio personnel d'un AI/ML Engineer : LLM & RAG, computer vision, data engineering.
+Data, IA, et un penchant pour la cybersécurité.
 
 **En ligne : https://ange735.github.io**
 
 ## Contenu
 
-- **Accueil** — nom généré token par token et assistant IA (questions cliquables, réponses écrites en direct)
-- **01 À propos** — profil, poste actuel, langues, distinctions
-- **02 Espace latent** — carte interactive des compétences
-- **03 Projets** — liste et fiche détaillée (problème / approche / résultat)
-- **04 Parcours** — frise filtrable : expérience, formation, associatif
-- **05 Contact** — formulaire façon terminal
+- **Accueil** : présentation, photo, ce sur quoi je travaille en ce moment
+- **Projets** : trois projets détaillés avec leur schéma, quatre autres en liste
+- **Carte** : projets et compétences projetés en 2D (embeddings + t-SNE, calcul réel)
+- **Parcours** : expérience, formation, associatif, certifications
+- **Cyber** : ce qui touche à la sécurité dans mes projets, et un code de César à casser
+- **Contact**
 
 ## Technique
 
 HTML, CSS et JavaScript, sans framework ni étape de build. Thème clair/sombre mémorisé,
-arrière-plan animé en canvas, compatible mobile.
+animations désactivées si le système demande moins de mouvement.
 
 ```
-index.html      structure de la page
-css/            style.css (base, accueil, à propos) + sections.css
-js/data.js      tout le contenu éditable (profil, projets, parcours, compétences)
-js/hero.js      navigation, thème, fond animé, assistant
-js/sections.js  espace latent, projets, parcours, contact
-assets/         CV.pdf
+index.html          tout le contenu de la page (à modifier directement)
+404.html            page d'erreur
+css/main.css        styles
+js/main.js          animations, carte, frise, jeu de César
+js/carte-data.js    points de la carte, généré depuis data/latent.json
+tools/              scripts qui recalculent la carte (build_corpus.mjs, build_latent.py)
+assets/             photo et CV
 ```
 
-Pour modifier le contenu : éditer `js/data.js`.
+Les fichiers de l'ancienne version (`css/style.css`, `css/sections.css`, `js/hero.js`,
+`js/sections.js`) et de l'aperçu `preview.html` ne sont plus utilisés par `index.html`.
+`js/data.js` reste lu par `tools/build_corpus.mjs`.
