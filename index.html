@@ -87,14 +87,14 @@
     <ul class="faits" data-rv>
       <li><b>20+</b><span>sources de données mises en place sur AFRIKOPPS</span></li>
       <li><b>1<sup>er</sup> prix</b><span>Compétition Data IA, GO AI ACADEMY, 2025</span></li>
-      <li><b>7</b><span>projets racontés sur cette page</span></li>
+      <li><b>3<sup>e</sup> prix</b><span>Hackathon L'Aube de l'IA, avec Vérif'Afrique, 2026</span></li>
       <li><b>2028</b><span>diplôme d'ingénieur, ENSAM Meknès</span></li>
     </ul>
 
     <!-- ================= PROJETS ================= -->
     <section class="section" id="projets">
       <header class="section__head" data-rv>
-        <p class="section__note hand">les trois premiers en détail</p>
+        <p class="section__note hand">les cinq premiers en détail</p>
         <h2>Ce que je <span class="u">fabrique<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 50 16, 110 3, 170 11 S 260 15, 297 7" /></svg></span></h2>
         <p class="section__intro">Des projets où il y a toujours la même difficulté au départ : une donnée sale, éparpillée ou sans étiquette, dont il faut tirer quelque chose de fiable.</p>
       </header>
@@ -128,6 +128,60 @@
       <article class="projet projet--inv" data-rv>
         <div class="projet__texte">
           <p class="projet__num hand">n° 2</p>
+          <h3>Vérif'Afrique</h3>
+          <p class="projet__sous">Vérifier un message avant de payer · Hackathon L'Aube de l'IA, 3<sup>e</sup> prix · 2026</p>
+          <p>Un SMS qui réclame une amende, un faux agent mobile money qui demande un code : au Maroc, au Bénin et au Burkina Faso, ces messages imitent de vraies institutions. Vérif'Afrique vérifie, avant de payer, si un message correspond vraiment aux canaux officiels de l'institution qu'il cite.</p>
+          <ul class="projet__fait">
+            <li>Ma part dans l'équipe de quatre : le registre des canaux officiels de 79 institutions, chaque domaine vérifié en ligne et protégé par une empreinte SHA-256.</li>
+            <li>Le corpus de messages frauduleux et légitimes, et l'évaluation : 100 % de détection et 0 % de faux positifs sur ce corpus, petit et rédigé par nous.</li>
+            <li>Derrière : lecture du vrai domaine des liens, OCR des captures, notes vocales transcrites en local et LLM pour l'intention. Le tout depuis un bot Telegram.</li>
+          </ul>
+          <p class="chips"><span>Python</span><span>Tesseract</span><span>Whisper</span><span>LLM</span><span>VirusTotal</span><span>Telegram</span></p>
+          <p><a class="lien" href="https://t.me/Verif_Afrique_Sec_bot" target="_blank" rel="noopener">Tester le bot Telegram <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon tampon--ok">3<sup>e</sup> prix</span>
+          <p class="croquis__titre hand">du message au verdict</p>
+          <ol class="flux">
+            <li><b>message</b><span>SMS, capture, note vocale</span></li>
+            <li><b>extraction</b><span>liens, numéros, institution</span></li>
+            <li><b>registre</b><span>79 institutions officielles</span></li>
+            <li><b>analyse</b><span>vrai domaine, réputation, LLM</span></li>
+            <li class="flux__fin"><b>verdict</b><span>sain, suspect ou malveillant</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet" data-rv>
+        <div class="projet__texte">
+          <p class="projet__num hand">n° 3</p>
+          <h3>Phantom Imports</h3>
+          <p class="projet__sous">Garde-fou pour agents IA de code · Hackathon Kiroween · 2026</p>
+          <p>Les agents IA de code inventent parfois des noms de paquets qui n'existent pas, et des attaquants publient du code malveillant sous ces noms. Phantom Imports se place devant l'agent : avant chaque installation npm ou PyPI, un verdict ALLOW, REVIEW ou BLOCK, avec sa raison et ses preuves.</p>
+          <ul class="projet__fait">
+            <li>Ma pièce du moteur, l'Eye : l'analyse statique du code d'un paquet (scripts d'installation, appels réseau, accès aux secrets, obfuscation), sans jamais l'installer ni l'exécuter.</li>
+            <li>La page « autopsie » d'un verdict : une maison hantée dont chaque pièce s'allume pour un comportement trouvé, puis le déploiement de la démo sur Vercel.</li>
+            <li>Sur nos 23 noms fantômes, Phantom Imports en bloque 23. OSV n'en signalait aucun.</li>
+          </ul>
+          <p class="chips"><span>TypeScript</span><span>Kiro</span><span>MCP</span><span>Vitest</span><span>fast-check</span><span>Vercel</span></p>
+          <p><a class="lien" href="https://github.com/Hackaton-hub/kiro" target="_blank" rel="noopener">Voir le code <span aria-hidden="true">↗</span></a> · <a class="lien" href="https://kiro-web-xi.vercel.app" target="_blank" rel="noopener">La démo <span aria-hidden="true">↗</span></a> · <a class="lien" href="https://dev.to/cedrickonkobo/my-ai-agent-tried-to-install-a-package-that-should-not-exist-so-we-built-a-guard-with-kiro-3edc" target="_blank" rel="noopener">L'article sur DEV <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon">prototype de compétition</span>
+          <p class="croquis__titre hand">avant chaque installation</p>
+          <ol class="flux">
+            <li><b>agent IA</b><span>veut installer un paquet</span></li>
+            <li><b>hook Kiro</b><span>intercepte la commande</span></li>
+            <li><b>organes</b><span>registre, OSV, Eye…</span></li>
+            <li><b>juge</b><span>des règles lisibles</span></li>
+            <li class="flux__fin"><b>verdict</b><span>ALLOW, REVIEW ou BLOCK</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet projet--inv" data-rv>
+        <div class="projet__texte">
+          <p class="projet__num hand">n° 4</p>
           <h3>SEHHA</h3>
           <p class="projet__sous">Moteur IA de triage médical · Youth Nexus Cyber AI Challenge · 2026</p>
           <p>Aux urgences, l'orientation d'un patient passe par un entretien clinique, alors que certains signes d'alarme n'attendent pas. SEHHA est le moteur IA que j'ai développé pour une plateforme hospitalière.</p>
@@ -154,7 +208,7 @@
 
       <article class="projet" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 3</p>
+          <p class="projet__num hand">n° 5</p>
           <h3>Smart Blind Assistant</h3>
           <p class="projet__sous">Assistance mobile pour personnes malvoyantes · projet académique · en cours</p>
           <p>Retrouver un objet chez soi, se repérer dans une pièce, éviter un obstacle : des gestes qui demandent de l'aide quand on voit mal. L'application décrit à voix haute ce que la caméra voit.</p>
@@ -245,6 +299,13 @@
       <ol class="frise" id="frise">
         <li class="frise__trait" aria-hidden="true"><i id="friseFill"></i></li>
         <li data-rv>
+          <p class="frise__date hand">nov. 2026</p>
+          <div>
+            <h3>3<sup>e</sup> prix, Hackathon Technologie &amp; IA, L'Aube de l'IA <span class="pastille pastille--or">distinction</span></h3>
+            <p class="frise__lieu">HESTIM Casablanca · avec Vérif'Afrique</p>
+          </div>
+        </li>
+        <li data-rv>
           <p class="frise__date hand">juil. 2026 → aujourd'hui</p>
           <div>
             <h3>AI/ML Engineer <span class="pastille">poste</span></h3>
@@ -311,6 +372,8 @@
           <h2>Et la cybersécurité, dans tout ça&nbsp;?</h2>
           <p>À côté de la data et de l'IA, c'est le sujet qui m'attire le plus. Je n'en ai pas fait mon métier, mais il revient régulièrement dans ce que je construis :</p>
           <ul class="cyber__liste">
+            <li><b>Vérif'Afrique.</b> Démasquer les messages qui imitent une banque ou une administration : vrai domaine des liens, homoglyphes, registre officiel protégé contre la falsification.</li>
+            <li><b>Phantom Imports.</b> Empêcher un agent IA d'installer un paquet inventé ou piégé, en analysant son code sans jamais l'exécuter.</li>
             <li><b>Fraude Mobile Money.</b> Repérer moins de 2 % de transactions frauduleuses parmi 8 130, sans aucune étiquette pour apprendre.</li>
             <li><b>SEHHA.</b> Construit pour le Youth Nexus Cyber AI Challenge, avec un LLM local en secours pour ne pas dépendre du cloud.</li>
             <li><b>AFRIKOPPS.</b> Des empreintes SHA-256 pour dédoublonner, et la détection de signatures et de cachets sur des documents scannés.</li>
