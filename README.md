@@ -22,12 +22,12 @@ animations désactivées si le système demande moins de mouvement.
 index.html          tout le contenu de la page (à modifier directement)
 404.html            page d'erreur
 css/main.css        styles
-js/main.js          animations, carte, frise, jeu de César
+js/main.js          menu, animations, carte, frise, jeu de César
+js/data.js          description des projets et outils, lue par tools/build_corpus.mjs
 js/carte-data.js    points de la carte, généré depuis data/latent.json
 tools/              scripts qui recalculent la carte (build_corpus.mjs, build_latent.py)
 assets/             photo et CV
+DESIGN.md           direction visuelle, tokens et règles du design
 ```
 
-Les fichiers de l'ancienne version (`css/style.css`, `css/sections.css`, `js/hero.js`,
-`js/sections.js`) et de l'aperçu `preview.html` ne sont plus utilisés par `index.html`.
-`js/data.js` reste lu par `tools/build_corpus.mjs`.
+Avant de changer une couleur, une taille ou un composant, lire `DESIGN.md`.

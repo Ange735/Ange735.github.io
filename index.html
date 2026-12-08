@@ -29,14 +29,15 @@
 
   <header class="top">
     <a href="#" class="top__sig hand" aria-label="Ange Bado, retour en haut">Ange&nbsp;B.</a>
-    <nav class="top__nav" aria-label="Sections">
+    <button class="top__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">menu</button>
+    <nav class="top__nav" id="nav" aria-label="Sections">
       <a href="#projets">Projets</a>
       <a href="#carte">Carte</a>
       <a href="#parcours">Parcours</a>
       <a href="#cyber">Cyber</a>
       <a href="#contact" class="top__contact">Contact</a>
     </nav>
-    <button class="top__theme" id="theme" type="button" aria-label="Changer de thème">
+    <button class="top__theme" id="theme" type="button" aria-label="Passer en mode nuit">
       <span class="top__theme-ico" aria-hidden="true"></span><span id="themeLabel">nuit</span>
     </button>
   </header>
@@ -83,27 +84,18 @@
       </div>
     </section>
 
-    <!-- quelques faits, en vrac -->
-    <ul class="faits" data-rv>
-      <li><b>20+</b><span>sources de données mises en place sur AFRIKOPPS</span></li>
-      <li><b>1<sup>er</sup> prix</b><span>Compétition Data IA, GO AI ACADEMY, 2025</span></li>
-      <li><b>3<sup>e</sup> prix</b><span>Hackathon L'Aube de l'IA, avec Vérif'Afrique, 2026</span></li>
-      <li><b>2028</b><span>diplôme d'ingénieur, ENSAM Meknès</span></li>
-    </ul>
 
     <!-- ================= PROJETS ================= -->
     <section class="section" id="projets">
       <header class="section__head" data-rv>
-        <p class="section__note hand">les cinq premiers en détail</p>
-        <h2>Ce que je <span class="u">fabrique<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 50 16, 110 3, 170 11 S 260 15, 297 7" /></svg></span></h2>
+        <h2>Ce que je fabrique</h2>
         <p class="section__intro">Des projets où il y a toujours la même difficulté au départ : une donnée sale, éparpillée ou sans étiquette, dont il faut tirer quelque chose de fiable.</p>
       </header>
 
       <article class="projet" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 1</p>
           <h3>AFRIKOPPS</h3>
-          <p class="projet__sous">Intelligence des appels d'offres et de l'emploi en Afrique · GO AI CORP · 2026</p>
+          <p class="projet__sous">Intelligence des appels d'offres et de l'emploi en Afrique, chez GO AI CORP (2026)</p>
           <p>Les appels d'offres publics africains sont éparpillés sur des dizaines de portails, souvent publiés en PDF scannés. AFRIKOPPS les rassemble, les lit et en extrait les critères auxquels une entreprise doit répondre.</p>
           <ul class="projet__fait">
             <li>Plus de 20 sources de scraping à concevoir et à maintenir (ARCOP, ARMP, DGCMEF, UEMOA, BCEAO), avec dédoublonnage par double empreinte SHA-256.</li>
@@ -127,9 +119,8 @@
 
       <article class="projet projet--inv" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 2</p>
           <h3>Vérif'Afrique</h3>
-          <p class="projet__sous">Vérifier un message avant de payer · Hackathon L'Aube de l'IA, 3<sup>e</sup> prix · 2026</p>
+          <p class="projet__sous">Vérifier un message avant de payer, au Hackathon L'Aube de l'IA (3<sup>e</sup> prix, 2026)</p>
           <p>Un SMS qui réclame une amende, un faux agent mobile money qui demande un code : au Maroc, au Bénin et au Burkina Faso, ces messages imitent de vraies institutions. Vérif'Afrique vérifie, avant de payer, si un message correspond vraiment aux canaux officiels de l'institution qu'il cite.</p>
           <ul class="projet__fait">
             <li>Ma part dans l'équipe de quatre : le registre des canaux officiels de 79 institutions, chaque domaine vérifié en ligne et protégé par une empreinte SHA-256.</li>
@@ -154,9 +145,8 @@
 
       <article class="projet" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 3</p>
           <h3>Phantom Imports</h3>
-          <p class="projet__sous">Garde-fou pour agents IA de code · Hackathon Kiroween · 2026</p>
+          <p class="projet__sous">Garde-fou pour agents IA de code, au Hackathon Kiroween (2026)</p>
           <p>Les agents IA de code inventent parfois des noms de paquets qui n'existent pas, et des attaquants publient du code malveillant sous ces noms. Phantom Imports se place devant l'agent : avant chaque installation npm ou PyPI, un verdict ALLOW, REVIEW ou BLOCK, avec sa raison et ses preuves.</p>
           <ul class="projet__fait">
             <li>Ma pièce du moteur, l'Eye : l'analyse statique du code d'un paquet (scripts d'installation, appels réseau, accès aux secrets, obfuscation), sans jamais l'installer ni l'exécuter.</li>
@@ -164,7 +154,7 @@
             <li>Sur nos 23 noms fantômes, Phantom Imports en bloque 23. OSV n'en signalait aucun.</li>
           </ul>
           <p class="chips"><span>TypeScript</span><span>Kiro</span><span>MCP</span><span>Vitest</span><span>fast-check</span><span>Vercel</span></p>
-          <p><a class="lien" href="https://github.com/Hackaton-hub/kiro" target="_blank" rel="noopener">Voir le code <span aria-hidden="true">↗</span></a> · <a class="lien" href="https://kiro-web-xi.vercel.app" target="_blank" rel="noopener">La démo <span aria-hidden="true">↗</span></a> · <a class="lien" href="https://youtu.be/ZnSy3zF4Lvk" target="_blank" rel="noopener">La vidéo <span aria-hidden="true">↗</span></a> · <a class="lien" href="https://dev.to/cedrickonkobo/my-ai-agent-tried-to-install-a-package-that-should-not-exist-so-we-built-a-guard-with-kiro-3edc" target="_blank" rel="noopener">L'article sur DEV <span aria-hidden="true">↗</span></a></p>
+          <p class="liens"><a class="lien" href="https://github.com/Hackaton-hub/kiro" target="_blank" rel="noopener">Voir le code <span aria-hidden="true">↗</span></a> <a class="lien" href="https://kiro-web-xi.vercel.app" target="_blank" rel="noopener">La démo <span aria-hidden="true">↗</span></a> <a class="lien" href="https://youtu.be/ZnSy3zF4Lvk" target="_blank" rel="noopener">La vidéo <span aria-hidden="true">↗</span></a> <a class="lien" href="https://dev.to/cedrickonkobo/my-ai-agent-tried-to-install-a-package-that-should-not-exist-so-we-built-a-guard-with-kiro-3edc" target="_blank" rel="noopener">L'article sur DEV <span aria-hidden="true">↗</span></a></p>
         </div>
         <div class="croquis">
           <span class="tampon">prototype de compétition</span>
@@ -181,9 +171,8 @@
 
       <article class="projet projet--inv" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 4</p>
           <h3>SEHHA</h3>
-          <p class="projet__sous">Moteur IA de triage médical · Youth Nexus Cyber AI Challenge · 2026</p>
+          <p class="projet__sous">Moteur IA de triage médical, pour le Youth Nexus Cyber AI Challenge (2026)</p>
           <p>Aux urgences, l'orientation d'un patient passe par un entretien clinique, alors que certains signes d'alarme n'attendent pas. SEHHA est le moteur IA que j'ai développé pour une plateforme hospitalière.</p>
           <ul class="projet__fait">
             <li>Un agent LLM mène l'entretien, l'adapte au motif de consultation et range les réponses en JSON.</li>
@@ -208,9 +197,8 @@
 
       <article class="projet" data-rv>
         <div class="projet__texte">
-          <p class="projet__num hand">n° 5</p>
           <h3>Smart Blind Assistant</h3>
-          <p class="projet__sous">Assistance mobile pour personnes malvoyantes · projet académique · en cours</p>
+          <p class="projet__sous">Assistance mobile pour personnes malvoyantes, projet académique en cours</p>
           <p>Retrouver un objet chez soi, se repérer dans une pièce, éviter un obstacle : des gestes qui demandent de l'aide quand on voit mal. L'application décrit à voix haute ce que la caméra voit.</p>
           <ul class="projet__fait">
             <li>Une application Flutter reliée à un backend FastAPI, avec images et texte traités en temps réel.</li>
@@ -233,7 +221,7 @@
       </article>
 
       <div class="autres" data-rv>
-        <h3 class="autres__titre"><span class="hand">et aussi</span></h3>
+        <h3 class="autres__titre">Autres projets</h3>
         <ul>
           <li>
             <a href="https://github.com/Ange735/Prediction_PassageAuxUrgences" target="_blank" rel="noopener">
@@ -270,19 +258,25 @@
     <!-- ================= CARTE ================= -->
     <section class="section" id="carte">
       <header class="section__head" data-rv>
-        <p class="section__note hand">des outils placés par un modèle</p>
-        <h2>Mes compétences, <span class="u">vues par un modèle<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 70 4, 130 16, 200 8 S 280 5, 297 12" /></svg></span></h2>
+        <h2>Mes compétences, vues par un modèle</h2>
         <p class="section__intro">Plutôt qu'une liste de logos : j'ai encodé la description de chaque outil avec un modèle de phrases, puis projeté le tout en deux dimensions. Deux outils proches servent à la même chose. Chaque projet est ensuite posé au milieu des outils qu'il utilise.</p>
       </header>
 
       <div class="carte" data-rv>
+        <p class="carte__aide">Survolez ou touchez un point, un domaine ou un projet pour voir ce qui est relié.</p>
         <div class="carte__plot">
           <svg id="carteSvg" viewBox="0 0 1000 600" role="img" aria-label="Nuage de points : projets et compétences projetés en deux dimensions"></svg>
           <div class="carte__tip" id="carteTip" hidden></div>
         </div>
         <div class="carte__cote">
-          <ul class="carte__legende" id="carteLegende"></ul>
-          <ol class="carte__projets" id="carteProjets"></ol>
+          <div>
+            <h3 class="carte__k">Domaines et outils</h3>
+            <ul class="carte__legende" id="carteLegende"></ul>
+          </div>
+          <div>
+            <h3 class="carte__k">Projets</h3>
+            <ol class="carte__projets" id="carteProjets"></ol>
+          </div>
         </div>
         <p class="carte__src mono" id="carteSrc"></p>
       </div>
@@ -291,8 +285,7 @@
     <!-- ================= PARCOURS ================= -->
     <section class="section" id="parcours">
       <header class="section__head" data-rv>
-        <p class="section__note hand">du plus récent au plus ancien</p>
-        <h2>D'où je <span class="u">viens<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C 80 15, 160 4, 296 10" /></svg></span></h2>
+        <h2>D'où je viens</h2>
         <p class="section__intro">Né au Burkina Faso, étudiant au Maroc depuis 2023. Français en langue maternelle, anglais intermédiaire.</p>
       </header>
 
@@ -302,14 +295,14 @@
           <p class="frise__date hand">nov. 2026</p>
           <div>
             <h3>3<sup>e</sup> prix, Hackathon Technologie &amp; IA, L'Aube de l'IA <span class="pastille pastille--or">distinction</span></h3>
-            <p class="frise__lieu">HESTIM Casablanca · avec Vérif'Afrique</p>
+            <p class="frise__lieu">HESTIM Casablanca, avec Vérif'Afrique</p>
           </div>
         </li>
         <li data-rv>
           <p class="frise__date hand">juil. 2026 → aujourd'hui</p>
           <div>
             <h3>AI/ML Engineer <span class="pastille">poste</span></h3>
-            <p class="frise__lieu">GO AI CORP · Meknès</p>
+            <p class="frise__lieu">GO AI CORP, Meknès</p>
             <p>Projet AFRIKOPPS : collecte multi-pays, OCR, extraction par LLM, moteur de conformité des appels d'offres. Architecture multi-tenant PostgreSQL, bus Redis Streams, files Celery. Le tout en pull requests, revue de code et tests d'intégration.</p>
           </div>
         </li>
@@ -317,7 +310,7 @@
           <p class="frise__date hand">2025 → 2028</p>
           <div>
             <h3>Cycle ingénieur, Data Science &amp; Intelligence Artificielle <span class="pastille">école</span></h3>
-            <p class="frise__lieu">ENSAM Meknès · 2<sup>e</sup> année</p>
+            <p class="frise__lieu">ENSAM Meknès, 2<sup>e</sup> année</p>
             <p>Machine learning, deep learning, vision par ordinateur, NLP, séries temporelles, bases de données, développement web.</p>
           </div>
         </li>
@@ -355,11 +348,11 @@
       </ol>
 
       <div class="certifs" data-rv>
-        <p class="hand certifs__k">certifications</p>
+        <h3 class="certifs__k">Certifications</h3>
         <ul>
-          <li><b>Machine Learning Specialization</b><span>Andrew Ng · Stanford / Coursera · 2026</span></li>
-          <li><b>Mathematics for Machine Learning and Data Science</b><span>DeepLearning.AI / Coursera · 2025</span></li>
-          <li><b>Data Science &amp; AI</b><span>GO AI ACADEMY · 2025</span></li>
+          <li><b>Machine Learning Specialization</b><span>Andrew Ng, Stanford et Coursera, 2026</span></li>
+          <li><b>Mathematics for Machine Learning and Data Science</b><span>DeepLearning.AI et Coursera, 2025</span></li>
+          <li><b>Data Science &amp; AI</b><span>GO AI ACADEMY, 2025</span></li>
         </ul>
       </div>
     </section>
@@ -370,7 +363,7 @@
         <div class="cyber__texte">
           <p class="cyber__k mono">$ cat penchant.txt</p>
           <h2>Et la cybersécurité, dans tout ça&nbsp;?</h2>
-          <p>À côté de la data et de l'IA, c'est le sujet qui m'attire le plus. Je n'en ai pas fait mon métier, mais il revient régulièrement dans ce que je construis :</p>
+          <p>À côté de la data et de l'IA, c'est le sujet qui m'attire le plus. Je n'en ai pas fait mon métier, mais il revient régulièrement dans ce que je construis&nbsp;:</p>
           <ul class="cyber__liste">
             <li><b>Vérif'Afrique.</b> Démasquer les messages qui imitent une banque ou une administration : vrai domaine des liens, homoglyphes, registre officiel protégé contre la falsification.</li>
             <li><b>Phantom Imports.</b> Empêcher un agent IA d'installer un paquet inventé ou piégé, en analysant son code sans jamais l'exécuter.</li>
@@ -382,15 +375,15 @@
 
         <div class="cesar" id="cesar">
           <p class="cesar__titre mono">// petit jeu</p>
-          <p class="cesar__regle">Mon adresse e-mail est chiffrée avec un code de César. Trouvez le décalage.</p>
-          <p class="cesar__texte mono" id="cesarTexte" aria-live="polite"></p>
+          <p class="cesar__regle">Voici mon adresse e-mail, chiffrée avec un code de César. Trouvez le décalage. Pressé&nbsp;? Elle est en clair juste en dessous.</p>
+          <p class="cesar__texte mono" id="cesarTexte"></p>
           <label class="cesar__reglage mono">
             <span>décalage : <b id="cesarVal">0</b></span>
             <input type="range" id="cesarKey" min="0" max="25" value="0" />
           </label>
           <div class="cesar__bas">
             <button type="button" class="cesar__btn mono" id="cesarSolve">je donne ma langue au chat</button>
-            <span class="cesar__ok hand" id="cesarOk" hidden>déchiffré, bien joué !</span>
+            <span role="status"><span class="cesar__ok hand" id="cesarOk" hidden>déchiffré, bien joué !</span></span>
           </div>
         </div>
       </div>
@@ -400,7 +393,7 @@
     <section class="section contact" id="contact">
       <div data-rv>
         <p class="section__note hand">un stage, un projet, une question</p>
-        <h2 class="contact__titre">On s'<span class="u">écrit<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 10 C 60 3, 120 17, 180 8 S 270 6, 296 12" /></svg></span>&nbsp;?</h2>
+        <h2 class="contact__titre">On s'écrit&nbsp;?</h2>
         <a class="contact__mail" href="mailto:baocenacle80@gmail.com">baocenacle80@gmail.com</a>
         <ul class="contact__liens">
           <li><a href="https://github.com/Ange735" target="_blank" rel="noopener">GitHub <span class="mono">@Ange735</span></a></li>

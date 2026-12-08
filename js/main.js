@@ -13,7 +13,10 @@
   /* ---------- thème ---------- */
   var themeBtn = $("#theme"), themeLabel = $("#themeLabel");
   function peindreTheme() {
-    if (themeLabel) themeLabel.textContent = root.dataset.theme === "dark" ? "jour" : "nuit";
+    var cible = root.dataset.theme === "dark" ? "jour" : "nuit";
+    if (themeLabel) themeLabel.textContent = cible;
+    /* le nom accessible reprend le mot affiché (commande vocale « nuit ») */
+    if (themeBtn) themeBtn.setAttribute("aria-label", "Passer en mode " + cible);
   }
   peindreTheme();
   if (themeBtn) themeBtn.addEventListener("click", function () {
@@ -21,6 +24,29 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
     peindreTheme();
   });
+
+  /* ---------- menu (écrans étroits) ---------- */
+  var top = $(".top"), menuBtn = $("#menuBtn");
+  function fermerMenu(rendreFocus) {
+    if (!top.classList.contains("is-open")) return;
+    top.classList.remove("is-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "menu";
+    if (rendreFocus) menuBtn.focus();
+  }
+  if (top && menuBtn) {
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var ouvert = top.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(ouvert));
+      menuBtn.textContent = ouvert ? "fermer" : "menu";
+    });
+    $$(".top__nav a").forEach(function (a) { a.addEventListener("click", function () { fermerMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerMenu(true); });
+    document.addEventListener("click", function (e) { if (!top.contains(e.target)) fermerMenu(false); });
+    var large = matchMedia("(min-width: 701px)");
+    if (large.addEventListener) large.addEventListener("change", function (m) { if (m.matches) fermerMenu(false); });
+  }
 
   /* ---------- flèches entre les étapes des croquis ---------- */
   $$(".flux").forEach(function (flux) {
@@ -45,13 +71,17 @@
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-    aReveler.forEach(function (el) { io.observe(el); });
+    aReveler.forEach(function (el) {
+      /* l'accueil s'anime au chargement : ses boutons ne doivent pas attendre un défilement */
+      if (el.closest(".hero")) setTimeout(function () { el.classList.add("in"); }, 60);
+      else io.observe(el);
+    });
   } else {
     aReveler.forEach(function (el) { el.classList.add("in"); });
   }
 
   /* ---------- en-tête : filet au défilement + section courante ---------- */
-  var top = $(".top"), liens = $$(".top__nav a");
+  var liens = $$(".top__nav a");
   var cibles = liens.map(function (a) { return $(a.getAttribute("href")); });
   var frise = $("#frise"), friseFill = $("#friseFill");
   var enAttente = false;
@@ -182,7 +212,7 @@
     var numero = 0;
     var noeuds = data.points.map(function (p, i) {
       var projet = p.k === "p";
-      var g = el("g", { class: "pt " + (projet ? "pt--p" : "pt--s"), tabindex: "0", role: "img", "aria-label": p.l + " (" + p.d + ")" }, gPoints);
+      var g = el("g", { class: "pt " + (projet ? "pt--p" : "pt--s") }, gPoints);
       g.style.setProperty("--i", i);
       var x = sx(p.x), y = sy(p.y);
       if (projet) {
@@ -220,7 +250,7 @@
       tip.innerHTML = "";
       tip.appendChild(document.createTextNode(p.l));
       var s = document.createElement("small");
-      s.textContent = (p.k === "p" ? "projet · " : "") + p.d;
+      s.textContent = (p.k === "p" ? "projet, " : "") + p.d;
       tip.appendChild(s);
       var gauche = r.left - b.left + (sx(p.x) / W) * r.width;
       tip.style.left = Math.max(110, Math.min(b.width - 110, gauche)) + "px";
@@ -230,10 +260,8 @@
     noeuds.forEach(function (g, i) {
       var on = function () { viser([i].concat(voisins[i]), i); bulle(i); };
       g.addEventListener("pointerenter", on);
-      g.addEventListener("focus", on);
       g.addEventListener("click", function (e) { e.stopPropagation(); on(); });
       g.addEventListener("pointerleave", relacher);
-      g.addEventListener("blur", relacher);
     });
     document.addEventListener("click", relacher);
 
@@ -248,7 +276,10 @@
       b.addEventListener("focus", function () { viser(idx, null); });
       b.addEventListener("pointerleave", relacher);
       b.addEventListener("blur", relacher);
-      li.appendChild(b); legende.appendChild(li);
+      var outils = document.createElement("p");
+      outils.className = "carte__outils";
+      outils.textContent = idx.map(function (i) { return data.points[i].l; }).join(", ");
+      li.appendChild(b); li.appendChild(outils); legende.appendChild(li);
     });
     data.points.forEach(function (p, i) {
       if (p.k !== "p") return;
@@ -268,8 +299,8 @@
     if (src) {
       src.innerHTML = "";
       src.appendChild(document.createTextNode(
-        "outils placés par " + data.method + " sur les vecteurs de " + data.model + ", perplexité " + data.perplexity +
-        " · projets posés au barycentre de leurs outils · les axes n'ont pas d'unité · script : "));
+        "Outils placés par " + data.method + " sur les vecteurs de " + data.model + ", perplexité " + data.perplexity +
+        ". Projets posés au barycentre de leurs outils. Les axes n'ont pas d'unité. Script : "));
       var a = document.createElement("a");
       a.href = "https://github.com/Ange735/Ange735.github.io/blob/main/tools/build_latent.py";
       a.target = "_blank"; a.rel = "noopener"; a.textContent = "tools/build_latent.py";
@@ -283,7 +314,7 @@
     if (!boite || !sortie || !curseur) return;
     var val = $("#cesarVal"), ok = $("#cesarOk"), aide = $("#cesarSolve");
     var CLE = 7;
-    /* l'adresse n'est écrite ici que chiffrée (décalage 7) */
+    /* l'adresse chiffrée (décalage 7) ; elle est aussi en clair dans la section Contact */
     var CHIFFRE = "ihvjluhjsl80@nthps.jvt";
     var precedent = "";
 
