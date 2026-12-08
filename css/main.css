@@ -139,13 +139,14 @@ mark {
 .top__nav a { text-decoration: none; position: relative; min-height: 44px; display: inline-flex; align-items: center; }
 .top__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--red); border-radius: 2px; transform: scaleX(0) rotate(-1deg); transform-origin: left; transition: transform .35s var(--ease); }
 .top__nav a:hover::after, .top__nav a.is-here::after { transform: scaleX(1) rotate(-1deg); }
-.top__theme, .top__menu {
+.top__theme, .top__menu, .top__lang {
   font: 700 1.25rem/1 var(--hand); color: var(--ink);
   background: none; border: 1.5px solid var(--ink); border-radius: var(--wobbly);
   padding: 6px 14px 7px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
   transition: transform .25s var(--ease), background-color .25s;
 }
-.top__theme:hover, .top__menu:hover { transform: rotate(-3deg); background: var(--hl); }
+.top__theme:hover, .top__menu:hover, .top__lang:hover { transform: rotate(-3deg); background: var(--hl); }
+.top__lang { text-decoration: none; justify-content: center; min-width: 44px; padding-inline: 10px; }
 .top__menu { display: none; }
 .top.is-open .top__menu { background: var(--hl); }
 .top__theme-ico { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: inset -4px -2px 0 0 var(--paper); transition: box-shadow .4s; }

@@ -6,6 +6,9 @@
   "use strict";
 
   var root = document.documentElement;
+  /* la page anglaise (/en/) a lang="en" : les textes écrits par ce script suivent */
+  var EN = root.lang === "en";
+  var T = function (fr, en) { return EN ? en : fr; };
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
@@ -13,10 +16,10 @@
   /* ---------- thème ---------- */
   var themeBtn = $("#theme"), themeLabel = $("#themeLabel");
   function peindreTheme() {
-    var cible = root.dataset.theme === "dark" ? "jour" : "nuit";
+    var cible = root.dataset.theme === "dark" ? T("jour", "day") : T("nuit", "night");
     if (themeLabel) themeLabel.textContent = cible;
     /* le nom accessible reprend le mot affiché (commande vocale « nuit ») */
-    if (themeBtn) themeBtn.setAttribute("aria-label", "Passer en mode " + cible);
+    if (themeBtn) themeBtn.setAttribute("aria-label", T("Passer en mode ", "Switch to ") + cible + T("", " mode"));
   }
   peindreTheme();
   if (themeBtn) themeBtn.addEventListener("click", function () {
@@ -31,7 +34,7 @@
     if (!top.classList.contains("is-open")) return;
     top.classList.remove("is-open");
     menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "menu";
+    menuBtn.textContent = T("menu", "menu");
     if (rendreFocus) menuBtn.focus();
   }
   if (top && menuBtn) {
@@ -39,7 +42,7 @@
       e.stopPropagation();
       var ouvert = top.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", String(ouvert));
-      menuBtn.textContent = ouvert ? "fermer" : "menu";
+      menuBtn.textContent = ouvert ? T("fermer", "close") : T("menu", "menu");
     });
     $$(".top__nav a").forEach(function (a) { a.addEventListener("click", function () { fermerMenu(false); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerMenu(true); });
@@ -139,17 +142,17 @@
       "Backend & MLOps": "var(--c-backend)",
       "Data & Langages": "var(--c-data)",
     };
-    /* petits décalages d'étiquettes là où le nuage est serré : [dx, dy, ancre] */
-    var ETIQ = {
-      "Web scraping": [-12, 5, "end"], "Java / C / PHP": [12, 5, "start"], "Python": [12, 5, "start"],
-      "Pandas / NumPy": [12, 5, "start"], "SQL": [-12, 5, "end"], "OCR (Tesseract)": [-12, 5, "end"],
-      "PostgreSQL": [-12, 5, "end"], "SQLAlchemy": [-12, 5, "end"], "Git / GitHub": [12, 5, "start"],
-      "FastAPI": [-12, 5, "end"], "Docker": [-12, 5, "end"], "Celery / Redis": [-12, 5, "end"],
-      "ChromaDB / FAISS": [-12, 5, "end"], "RAG": [-12, 12, "end"], "spaCy / NLTK": [12, 8, "start"],
-      "LangChain": [-12, 3, "end"], "Transformers": [12, 5, "start"], "Sentence-Transformers": [12, 5, "start"],
-      "CLIP": [-12, 5, "end"], "scikit-learn": [-12, 3, "end"], "Optuna": [-12, 8, "end"], "HuggingFace": [-12, 5, "end"],
-      "TensorFlow": [12, 2, "start"], "Séries temporelles": [12, 5, "start"], "CNN": [-12, 5, "end"], "OpenCV": [-12, 3, "end"],
+    var TRAD = {
+      "Data & Langages": "Data & Languages",
+      "Séries temporelles": "Time series",
+      "Prédiction des passages aux urgences": "ER visit forecasting",
+      "Détection de fraude Mobile Money": "Mobile Money fraud detection",
+      "LLM · Santé": "LLM · Health",
+      "ML non supervisé": "Unsupervised ML",
+      "Cybersécurité · LLM": "Cybersecurity · LLM",
+      "Cybersécurité · Agents IA": "Cybersecurity · AI agents",
     };
+    var dire = function (texte) { return (EN && TRAD[texte]) || texte; };
     var sx = function (x) { return 70 + (x / 100) * (W - 140); };
     var sy = function (y) { return 34 + (y / 100) * (H - 68); };
     var el = function (nom, attrs, parent) {
@@ -163,6 +166,8 @@
        au barycentre des outils qu'il utilise (l'outil principal pèse plus lourd). */
     var PILE = {
       "AFRIKOPPS": [["Web scraping", 1], ["OCR (Tesseract)", 1], ["FastAPI", 1], ["Celery / Redis", 1], ["PostgreSQL", 1], ["SQLAlchemy", 1], ["Docker", 1], ["Python", 1], ["Git / GitHub", 1]],
+      "Vérif'Afrique": [["OCR (Tesseract)", 1], ["Python", 1]],
+      "Phantom Imports": [["TypeScript", 1]],
       "SEHHA": [["RAG", 1], ["ChromaDB / FAISS", 1], ["Sentence-Transformers", 1], ["Python", 1]],
       "Smart Blind Assistant": [["OpenCV", 1], ["FastAPI", 1]],
       "Prédiction des passages aux urgences": [["Séries temporelles", 5], ["Pandas / NumPy", 1]],
@@ -199,6 +204,42 @@
     }
     data.edges = liensProjets;
 
+    /* Placement des étiquettes : chaque nom d'outil essaie des positions autour de
+       son point et garde la première qui ne touche ni un point, ni un projet, ni une
+       étiquette déjà posée. Rien à régler à la main quand la carte est recalculée. */
+    var CAR = 7.9, ESSAIS = [
+      [12, 5, "start"], [-12, 5, "end"], [0, -14, "middle"], [0, 23, "middle"],
+      [12, -7, "start"], [-12, -7, "end"], [12, 17, "start"], [-12, 17, "end"],
+      [0, -27, "middle"], [0, 36, "middle"], [12, -20, "start"], [-12, -20, "end"],
+      [12, 30, "start"], [-12, 30, "end"],
+    ];
+    var obstacles = data.points.map(function (p) {
+      var x = sx(p.x), y = sy(p.y), r = p.k === "p" ? 18 : 9;
+      return [x - r, y - r, x + r, y + r];
+    });
+    function libre(b) {
+      if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) return false;
+      return obstacles.every(function (o) { return b[2] <= o[0] || b[0] >= o[2] || b[3] <= o[1] || b[1] >= o[3]; });
+    }
+    function etiquette(p) {
+      var x = sx(p.x), y = sy(p.y), w = dire(p.l).length * CAR;
+      for (var k = 0; k < ESSAIS.length; k++) {
+        var e = ESSAIS[k], gx = e[2] === "start" ? x + e[0] : e[2] === "end" ? x + e[0] - w : x - w / 2;
+        var b = [gx - 2, y + e[1] - 11, gx + w + 2, y + e[1] + 3];
+        if (libre(b)) { obstacles.push(b); return e; }
+      }
+      return ESSAIS[0];
+    }
+    /* les points les plus entourés choisissent en premier */
+    var ordre = data.points.map(function (p, i) { return i; }).filter(function (i) { return data.points[i].k !== "p"; });
+    var proches = function (i) {
+      var p = data.points[i];
+      return data.points.filter(function (q) { return Math.abs(sx(q.x) - sx(p.x)) < 140 && Math.abs(sy(q.y) - sy(p.y)) < 50; }).length;
+    };
+    ordre.sort(function (a, b) { return proches(b) - proches(a); });
+    var place = {};
+    ordre.forEach(function (i) { place[i] = etiquette(data.points[i]); });
+
     var gLiens = el("g", {}, svg), gPoints = el("g", {}, svg);
     var voisins = data.points.map(function () { return []; });
     var traits = data.edges.map(function (e) {
@@ -222,9 +263,9 @@
       } else {
         var c = el("circle", { cx: x, cy: y, r: 7.5 }, g);
         c.style.fill = COULEURS[p.d] || "var(--ink)";
-        var o = ETIQ[p.l] || [12, 5, "start"];
+        var o = place[i];
         var t = el("text", { x: x + o[0], y: y + o[1], "text-anchor": o[2] }, g);
-        t.textContent = p.l;
+        t.textContent = dire(p.l);
       }
       el("circle", { class: "hit", cx: x, cy: y, r: 22 }, g); /* zone de survol confortable */
       return g;
@@ -248,9 +289,9 @@
       if (!tip) return;
       var p = data.points[i], r = svg.getBoundingClientRect(), b = svg.parentElement.getBoundingClientRect();
       tip.innerHTML = "";
-      tip.appendChild(document.createTextNode(p.l));
+      tip.appendChild(document.createTextNode(dire(p.l)));
       var s = document.createElement("small");
-      s.textContent = (p.k === "p" ? "projet, " : "") + p.d;
+      s.textContent = (p.k === "p" ? T("projet, ", "project, ") : "") + dire(p.d);
       tip.appendChild(s);
       var gauche = r.left - b.left + (sx(p.x) / W) * r.width;
       tip.style.left = Math.max(110, Math.min(b.width - 110, gauche)) + "px";
@@ -270,7 +311,7 @@
     Object.keys(COULEURS).forEach(function (d) {
       var li = document.createElement("li"), b = document.createElement("button"), pastille = document.createElement("i");
       b.type = "button"; pastille.style.setProperty("--c", COULEURS[d]);
-      b.appendChild(pastille); b.appendChild(document.createTextNode(d));
+      b.appendChild(pastille); b.appendChild(document.createTextNode(dire(d)));
       var idx = data.points.map(function (p, i) { return p.d === d && p.k === "s" ? i : -1; }).filter(function (i) { return i >= 0; });
       b.addEventListener("pointerenter", function () { viser(idx, null); });
       b.addEventListener("focus", function () { viser(idx, null); });
@@ -278,14 +319,14 @@
       b.addEventListener("blur", relacher);
       var outils = document.createElement("p");
       outils.className = "carte__outils";
-      outils.textContent = idx.map(function (i) { return data.points[i].l; }).join(", ");
+      outils.textContent = idx.map(function (i) { return dire(data.points[i].l); }).join(", ");
       li.appendChild(b); li.appendChild(outils); legende.appendChild(li);
     });
     data.points.forEach(function (p, i) {
       if (p.k !== "p") return;
       var li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b");
       b.type = "button"; n.textContent = p.n;
-      b.appendChild(n); b.appendChild(document.createTextNode(p.l));
+      b.appendChild(n); b.appendChild(document.createTextNode(dire(p.l)));
       var on = function () { viser([i].concat(voisins[i]), i); };
       b.addEventListener("pointerenter", on);
       b.addEventListener("focus", on);
@@ -299,8 +340,11 @@
     if (src) {
       src.innerHTML = "";
       src.appendChild(document.createTextNode(
-        "Outils placés par " + data.method + " sur les vecteurs de " + data.model + ", perplexité " + data.perplexity +
-        ". Projets posés au barycentre de leurs outils. Les axes n'ont pas d'unité. Script : "));
+        EN
+          ? "Tools placed by " + data.method + " on " + data.model + " vectors, perplexity " + data.perplexity +
+            ". Projects sit at the barycentre of their tools. The axes have no unit. Script: "
+          : "Outils placés par " + data.method + " sur les vecteurs de " + data.model + ", perplexité " + data.perplexity +
+            ". Projets posés au barycentre de leurs outils. Les axes n'ont pas d'unité. Script : "));
       var a = document.createElement("a");
       a.href = "https://github.com/Ange735/Ange735.github.io/blob/main/tools/build_latent.py";
       a.target = "_blank"; a.rel = "noopener"; a.textContent = "tools/build_latent.py";
@@ -367,7 +411,7 @@
   if (annee) annee.textContent = new Date().getFullYear();
 
   try {
-    console.log("%cBonjour, vous qui regardez sous le capot.", "font: 700 16px sans-serif; color: #D8432B");
-    console.log("Le code de cette page : https://github.com/Ange735/Ange735.github.io");
+    console.log(T("%cBonjour, vous qui regardez sous le capot.", "%cHello, you who look under the hood."), "font: 700 16px sans-serif; color: #D8432B");
+    console.log(T("Le code de cette page : ", "This page's code: ") + "https://github.com/Ange735/Ange735.github.io");
   } catch (e) {}
 })();

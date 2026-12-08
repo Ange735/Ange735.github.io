@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ange Bado — data, IA et un penchant pour la cybersécurité</title>
+  <title>Ange Bado : data, IA et un penchant pour la cybersécurité</title>
   <meta name="description" content="Yipenè Ange Cenacle BADO, ingénieur IA/ML chez GO AI CORP et élève ingénieur en Data Science & IA à l'ENSAM Meknès. Collecte de données, OCR, LLM et RAG, vision par ordinateur." />
-  <meta property="og:title" content="Ange Bado — data, IA et un penchant pour la cybersécurité" />
+  <meta property="og:title" content="Ange Bado : data, IA et un penchant pour la cybersécurité" />
   <meta property="og:description" content="Ingénieur IA/ML chez GO AI CORP, élève ingénieur à l'ENSAM Meknès." />
   <meta property="og:image" content="https://ange735.github.io/assets/photo.jpg" />
+  <link rel="alternate" hreflang="fr" href="https://ange735.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://ange735.github.io/en/" />
   <script>
     /* thème appliqué avant l'affichage, pour éviter un flash */
     (function () {
@@ -37,6 +39,7 @@
       <a href="#cyber">Cyber</a>
       <a href="#contact" class="top__contact">Contact</a>
     </nav>
+    <a class="top__lang" href="en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     <button class="top__theme" id="theme" type="button" aria-label="Passer en mode nuit">
       <span class="top__theme-ico" aria-hidden="true"></span><span id="themeLabel">nuit</span>
     </button>
@@ -89,7 +92,7 @@
     <section class="section" id="projets">
       <header class="section__head" data-rv>
         <h2>Ce que je fabrique</h2>
-        <p class="section__intro">Des projets où il y a toujours la même difficulté au départ : une donnée sale, éparpillée ou sans étiquette, dont il faut tirer quelque chose de fiable.</p>
+        <p class="section__intro">Au départ de presque tous ces projets, il y a une donnée pénible : éparpillée sur des dizaines de portails, scannée, sans étiquette, ou carrément faite pour tromper. Il faut quand même en tirer quelque chose de fiable.</p>
       </header>
 
       <article class="projet" data-rv>
@@ -173,7 +176,7 @@
         <div class="projet__texte">
           <h3>SEHHA</h3>
           <p class="projet__sous">Moteur IA de triage médical, pour le Youth Nexus Cyber AI Challenge (2026)</p>
-          <p>Aux urgences, l'orientation d'un patient passe par un entretien clinique, alors que certains signes d'alarme n'attendent pas. SEHHA est le moteur IA que j'ai développé pour une plateforme hospitalière.</p>
+          <p>Aux urgences, l'orientation d'un patient passe par un entretien clinique, alors que certains signes d'alarme n'attendent pas. J'ai développé SEHHA, le moteur IA d'une plateforme hospitalière, pour aider à ce tri.</p>
           <ul class="projet__fait">
             <li>Un agent LLM mène l'entretien, l'adapte au motif de consultation et range les réponses en JSON.</li>
             <li>Triage sur l'échelle CCMU, de 1 à 5, appuyé sur un RAG de protocoles médicaux. Un signe d'alarme court-circuite tout le reste.</li>
@@ -259,7 +262,7 @@
     <section class="section" id="carte">
       <header class="section__head" data-rv>
         <h2>Mes compétences, vues par un modèle</h2>
-        <p class="section__intro">Plutôt qu'une liste de logos : j'ai encodé la description de chaque outil avec un modèle de phrases, puis projeté le tout en deux dimensions. Deux outils proches servent à la même chose. Chaque projet est ensuite posé au milieu des outils qu'il utilise.</p>
+        <p class="section__intro">J'ai encodé la description de chaque outil avec un modèle de phrases, puis projeté le tout en deux dimensions : deux outils proches servent à la même chose. Chaque projet est ensuite posé au milieu des outils qu'il utilise. (Ça change d'une liste de logos.)</p>
       </header>
 
       <div class="carte" data-rv>
@@ -326,7 +329,7 @@
           <div>
             <h3>Cellule informatique du CEEAM <span class="pastille">associatif</span></h3>
             <p class="frise__lieu">ENSAM Meknès</p>
-            <p>Développement et déploiement du site de l'association étudiante.</p>
+            <p>J'ai développé et mis en ligne le site de l'association étudiante.</p>
           </div>
         </li>
         <li data-rv>
@@ -334,7 +337,7 @@
           <div>
             <h3>Responsable communication, AEBM <span class="pastille">associatif</span></h3>
             <p class="frise__lieu">Meknès</p>
-            <p>Les affiches et la communication des événements.</p>
+            <p>J'ai fait les affiches et la communication autour des événements.</p>
           </div>
         </li>
         <li data-rv>
@@ -363,13 +366,13 @@
         <div class="cyber__texte">
           <p class="cyber__k mono">$ cat penchant.txt</p>
           <h2>Et la cybersécurité, dans tout ça&nbsp;?</h2>
-          <p>À côté de la data et de l'IA, c'est le sujet qui m'attire le plus. Je n'en ai pas fait mon métier, mais il revient régulièrement dans ce que je construis&nbsp;:</p>
+          <p>À côté de la data et de l'IA, c'est le sujet qui m'attire le plus. Je n'en ai pas fait mon métier, mais il revient souvent dans ce que je construis, et de plus en plus&nbsp;:</p>
           <ul class="cyber__liste">
             <li><b>Vérif'Afrique.</b> Démasquer les messages qui imitent une banque ou une administration : vrai domaine des liens, homoglyphes, registre officiel protégé contre la falsification.</li>
             <li><b>Phantom Imports.</b> Empêcher un agent IA d'installer un paquet inventé ou piégé, en analysant son code sans jamais l'exécuter.</li>
             <li><b>Fraude Mobile Money.</b> Repérer moins de 2 % de transactions frauduleuses parmi 8 130, sans aucune étiquette pour apprendre.</li>
-            <li><b>SEHHA.</b> Construit pour le Youth Nexus Cyber AI Challenge, avec un LLM local en secours pour ne pas dépendre du cloud.</li>
-            <li><b>AFRIKOPPS.</b> Des empreintes SHA-256 pour dédoublonner, et la détection de signatures et de cachets sur des documents scannés.</li>
+            <li><b>SEHHA.</b> Prévoir un LLM local en secours, pour que le triage continue si le cloud tombe. Projet construit pour le Youth Nexus Cyber AI Challenge.</li>
+            <li><b>AFRIKOPPS.</b> Dédoublonner avec des empreintes SHA-256, et détecter les signatures et les cachets sur des documents scannés.</li>
           </ul>
         </div>
 
@@ -392,7 +395,7 @@
     <!-- ================= CONTACT ================= -->
     <section class="section contact" id="contact">
       <div data-rv>
-        <p class="section__note hand">un stage, un projet, une question</p>
+        <p class="section__note hand">un stage, un projet ou juste une question</p>
         <h2 class="contact__titre">On s'écrit&nbsp;?</h2>
         <a class="contact__mail" href="mailto:baocenacle80@gmail.com">baocenacle80@gmail.com</a>
         <ul class="contact__liens">

@@ -1,4 +1,4 @@
-# Portfolio — Yipenè Ange Cenacle BADO
+# Portfolio de Yipenè Ange Cenacle BADO
 
 Data, IA, et un penchant pour la cybersécurité.
 
@@ -19,15 +19,29 @@ HTML, CSS et JavaScript, sans framework ni étape de build. Thème clair/sombre 
 animations désactivées si le système demande moins de mouvement.
 
 ```
-index.html          tout le contenu de la page (à modifier directement)
+index.html          tout le contenu de la page, en français (à modifier directement)
+en/index.html       la même page en anglais : toute modification de index.html s'y reporte
 404.html            page d'erreur
 css/main.css        styles
 js/main.js          menu, animations, carte, frise, jeu de César
 js/data.js          description des projets et outils, lue par tools/build_corpus.mjs
 js/carte-data.js    points de la carte, généré depuis data/latent.json
-tools/              scripts qui recalculent la carte (build_corpus.mjs, build_latent.py)
+tools/              scripts qui recalculent la carte (voir plus bas)
 assets/             photo et CV
 DESIGN.md           direction visuelle, tokens et règles du design
 ```
 
 Avant de changer une couleur, une taille ou un composant, lire `DESIGN.md`.
+
+## Recalculer la carte
+
+Après avoir ajouté un projet ou un outil dans `js/data.js` :
+
+```
+node tools/build_corpus.mjs     # js/data.js       -> data/corpus.json
+python tools/build_latent.py    # data/corpus.json -> data/latent.json (torch, transformers, scikit-learn)
+node tools/build_carte.mjs      # data/latent.json -> js/carte-data.js
+```
+
+Puis relier le projet à ses outils dans `PILE` (`js/main.js`). Les étiquettes se placent
+toutes seules. Un nom à traduire sur la page anglaise va dans `TRAD` (`js/main.js`).

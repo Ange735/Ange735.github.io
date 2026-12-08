@@ -80,6 +80,7 @@ const SKILLS = [
   { name: "Web scraping", c: "data", x: 16, y: 62, level: 4 },
   { name: "OCR (Tesseract)", c: "data", x: 42, y: 66, level: 4 },
   { name: "Java / C / PHP", c: "data", x: 26, y: 89, level: 3 },
+  { name: "TypeScript", c: "data", x: 34, y: 92, level: 3 },
 ];
 
 /* ---------- 03 · Projets ----------
@@ -98,6 +99,32 @@ const PROJECTS = [
     metrics: [{ k: "sources de collecte", v: "20+" }, { k: "portails publics", v: "5" }, { k: "extraction DAO", v: "JSON" }],
     stack: ["Python", "FastAPI", "Celery", "Redis", "PostgreSQL", "Tesseract", "LLM", "Docker"],
     links: { code: "", demo: "" },
+  },
+  {
+    title: "Vérif'Afrique",
+    cat: "Cybersécurité · LLM",
+    year: "2026",
+    status: "3e prix",
+    summary: "Vérifier un message avant de payer : un bot Telegram qui dit si un SMS, une capture ou une note vocale vient vraiment de l'institution qu'il cite. 3e prix du Hackathon L'Aube de l'IA.",
+    problem: "Au Maroc, au Bénin et au Burkina Faso, de faux messages imitent de vraies institutions : une amende à payer, un faux agent mobile money qui demande un code.",
+    approach: "Un registre des canaux officiels de 79 institutions, chaque domaine vérifié en ligne et protégé par une empreinte SHA-256. Lecture du vrai domaine des liens, OCR des captures, notes vocales transcrites en local et LLM pour l'intention.",
+    result: "100 % de détection et 0 % de faux positifs sur un petit corpus de messages frauduleux et légitimes rédigé par l'équipe.",
+    metrics: [{ k: "institutions", v: "79" }, { k: "faux positifs", v: "0 %" }],
+    stack: ["Python", "Tesseract", "Whisper", "LLM", "VirusTotal", "Telegram"],
+    links: { code: "", demo: "https://t.me/Verif_Afrique_Sec_bot" },
+  },
+  {
+    title: "Phantom Imports",
+    cat: "Cybersécurité · Agents IA",
+    year: "2026",
+    status: "hackathon",
+    summary: "Un garde-fou pour agents IA de code, construit au Hackathon Kiroween.",
+    problem: "Les agents IA de code inventent parfois des noms de paquets qui n'existent pas, et des attaquants publient du code malveillant sous ces noms.",
+    approach: "Avant chaque installation npm ou PyPI, un verdict ALLOW, REVIEW ou BLOCK avec sa raison et ses preuves. L'Eye fait l'analyse statique du code d'un paquet (scripts d'installation, appels réseau, accès aux secrets, obfuscation) sans jamais l'installer ni l'exécuter.",
+    result: "Sur 23 noms de paquets fantômes, Phantom Imports en bloque 23 ; OSV n'en signalait aucun.",
+    metrics: [{ k: "noms fantômes bloqués", v: "23 / 23" }],
+    stack: ["TypeScript", "Kiro", "MCP", "Vitest", "fast-check", "Vercel"],
+    links: { code: "https://github.com/Hackaton-hub/kiro", demo: "https://kiro-web-xi.vercel.app" },
   },
   {
     title: "SEHHA — moteur IA de triage médical",

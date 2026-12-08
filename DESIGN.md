@@ -59,11 +59,13 @@ Déclarées dans `:root` et `:root[data-theme="dark"]` de `css/main.css`.
 - **Pastille** : type d'étape de la frise (poste, école, associatif, distinction).
 - **Carte** : SVG 1000 × 600, points d'outils colorés par domaine, projets numérotés au barycentre, légende et liste de projets cliquables.
 - **Frise** : dates manuscrites à gauche, trait rouge qui se remplit au défilement.
-- **En-tête** : signature, liens de section, bouton de thème. Sous 701 px, les liens passent dans un menu déroulant (`.top__menu`, `aria-expanded`, fermeture par Échap, clic à l'extérieur ou choix d'un lien). Sans JavaScript, les liens restent affichés et passent à la ligne.
-- **Carte, détail** : aide d'une ligne au-dessus, SVG pleine largeur, puis deux colonnes « Domaines et outils » (chaque domaine liste ses outils en mono) et « Projets ». Sous 701 px : étiquettes du SVG masquées, points agrandis, la liste des domaines fait office de légende lisible. Seuls les boutons de légende et de projets sont focusables au clavier, pas les 35 points.
+- **En-tête** : signature, liens de section, bouton de langue (EN sur la page française, FR sur la page anglaise ; un lien, même style que le bouton de thème), bouton de thème. Sous 701 px, les liens passent dans un menu déroulant (`.top__menu`, `aria-expanded`, fermeture par Échap, clic à l'extérieur ou choix d'un lien). Sans JavaScript, les liens restent affichés et passent à la ligne.
+- **Carte, détail** : aide d'une ligne au-dessus, SVG pleine largeur, puis deux colonnes « Domaines et outils » (chaque domaine liste ses outils en mono) et « Projets ». Sous 701 px : étiquettes du SVG masquées, points agrandis, la liste des domaines fait office de légende lisible. Seuls les boutons de légende et de projets sont focusables au clavier, pas les points. Les étiquettes se placent automatiquement (première position libre autour du point) : pas de décalage réglé à la main.
 - **Jeu de César** : chiffre l'adresse e-mail, qui reste aussi en clair dans Contact (le texte le dit). Seul le succès est annoncé aux lecteurs d'écran (`role="status"`).
 
 ## Règles d'écriture
+Le site existe en français (`index.html`, langue d'origine) et en anglais (`en/index.html`), avec le même balisage. Toute modification de texte ou de structure se fait dans les deux pages. Les textes écrits par `main.js` passent par `T(fr, en)` ou `TRAD`.
+
 Première personne, phrases courtes, du concret (chiffres réels, noms d'outils, ce qui a été fait). Casse de phrase. Les notes manuscrites sont des apartés, pas des titres. Pas de chaînes « A · B · C » : une virgule ou une phrase. Les flèches ne servent qu'à dire où va un lien (↗ nouvel onglet, ↓ plus bas, ↑ en haut).
 
 ## À ne pas faire
@@ -80,3 +82,4 @@ Première personne, phrases courtes, du concret (chiffres réels, noms d'outils,
 - 2026-12-08 : audit (trop d'annotations, moment signature non choisi, carte illisible sur mobile, pas de navigation mobile, jeu de César incohérent avec l'adresse en clair).
 - 2026-12-08 : corrections rapides. Entouré de « cybersécurité » agrandi, tokens `--stamp*` pour des tampons lisibles, source de la carte en `--ink-2`, accueil animé au chargement plutôt qu'au défilement, bouton de thème nommé « Passer en mode nuit/jour », cibles de 44 px.
 - 2026-12-08 : suite de l'audit. Menu mobile ; carte pleine largeur choisie comme moment signature, avec outils listés par domaine ; bandeau de chiffres, numéros de projets, soulignés des h2 et notes vides retirés ; tampons et pastilles en grotesque ; ombres dures limitées aux boutons et à la carte ; texte du César aligné sur l'adresse en clair ; fichiers de l'ancienne version supprimés.
+- 2026-12-08 : version anglaise (`/en/`) et bouton FR/EN ; Vérif'Afrique, Phantom Imports et TypeScript ajoutés à la carte, projection recalculée ; placement automatique des étiquettes ; textes humanisés.

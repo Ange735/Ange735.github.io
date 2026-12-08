@@ -8,9 +8,25 @@
     "text": "AFRIKOPPS — intelligence des appels d'offres Plateforme multi-pays qui collecte et analyse les appels d'offres, offres d'emploi et stages en Afrique, chez GO AI CORP. Les opportunités publiques sont éparpillées sur des dizaines de portails, souvent en PDF scannés, et les dossiers d'appel d'offres sont longs à décortiquer. Plus de 20 sources de scraping (ARCOP, ARMP, DGCMEF, UEMOA, BCEAO), repli OCR Tesseract sur les avis scannés, puis un Requirement Extractor qui sort les critères d'un DAO en JSON structuré pour le Gap Matching. Données dédoublonnées (double empreinte SHA-256), normalisées par pays et secteur, servies par une architecture multi-tenant avec files Celery et bus Redis Streams. Python, FastAPI, Celery, Redis, PostgreSQL, Tesseract, LLM, Docker"
   },
   {
-    "id": "project-sehha-moteur-ia-de-triage-medical",
+    "id": "project-verif-afrique",
     "kind": "project",
     "index": 1,
+    "label": "Vérif'Afrique",
+    "domain": "Cybersécurité · LLM",
+    "text": "Vérif'Afrique Vérifier un message avant de payer : un bot Telegram qui dit si un SMS, une capture ou une note vocale vient vraiment de l'institution qu'il cite. 3e prix du Hackathon L'Aube de l'IA. Au Maroc, au Bénin et au Burkina Faso, de faux messages imitent de vraies institutions : une amende à payer, un faux agent mobile money qui demande un code. Un registre des canaux officiels de 79 institutions, chaque domaine vérifié en ligne et protégé par une empreinte SHA-256. Lecture du vrai domaine des liens, OCR des captures, notes vocales transcrites en local et LLM pour l'intention. 100 % de détection et 0 % de faux positifs sur un petit corpus de messages frauduleux et légitimes rédigé par l'équipe. Python, Tesseract, Whisper, LLM, VirusTotal, Telegram"
+  },
+  {
+    "id": "project-phantom-imports",
+    "kind": "project",
+    "index": 2,
+    "label": "Phantom Imports",
+    "domain": "Cybersécurité · Agents IA",
+    "text": "Phantom Imports Un garde-fou pour agents IA de code, construit au Hackathon Kiroween. Les agents IA de code inventent parfois des noms de paquets qui n'existent pas, et des attaquants publient du code malveillant sous ces noms. Avant chaque installation npm ou PyPI, un verdict ALLOW, REVIEW ou BLOCK avec sa raison et ses preuves. L'Eye fait l'analyse statique du code d'un paquet (scripts d'installation, appels réseau, accès aux secrets, obfuscation) sans jamais l'installer ni l'exécuter. Sur 23 noms de paquets fantômes, Phantom Imports en bloque 23 ; OSV n'en signalait aucun. TypeScript, Kiro, MCP, Vitest, fast-check, Vercel"
+  },
+  {
+    "id": "project-sehha-moteur-ia-de-triage-medical",
+    "kind": "project",
+    "index": 3,
     "label": "SEHHA — moteur IA de triage médical",
     "domain": "LLM · Santé",
     "text": "SEHHA — moteur IA de triage médical Le moteur IA d'une plateforme hospitalière, développé pour le Youth Nexus Cyber AI Challenge. Aux urgences, l'orientation d'un patient dépend d'un entretien clinique long, alors que les signes d'alarme doivent être repérés immédiatement. Un agent conversationnel LLM mène un entretien adaptatif, extrait les réponses en JSON et raisonne en plusieurs étapes sur un RAG de protocoles médicaux (ChromaDB, Sentence-Transformers). Triage sur l'échelle CCMU (1 à 5), court-circuit immédiat sur les signes d'alarme, score de confiance avec validation humaine, et bascule automatique entre LLM cloud (Groq) et local (Ollama). Python, LLM, RAG, ChromaDB, Sentence-Transformers, Ollama"
@@ -18,7 +34,7 @@
   {
     "id": "project-smart-blind-assistant",
     "kind": "project",
-    "index": 2,
+    "index": 4,
     "label": "Smart Blind Assistant",
     "domain": "Vision · Mobile",
     "text": "Smart Blind Assistant Application mobile d'assistance aux personnes malvoyantes : retrouver ses affaires, se repérer chez soi, éviter les obstacles. Se déplacer et retrouver un objet chez soi reste difficile sans aide extérieure quand on est malvoyant. Application Flutter reliée à un backend FastAPI : détection et classification d'objets en temps réel sur le flux de la caméra, description vocale de la scène, module NLP et intégration STT/TTS. Une interaction entièrement mains libres, aujourd'hui poussée vers une solution commercialisable. Flutter, FastAPI, OpenCV, NLP, STT / TTS"
@@ -26,7 +42,7 @@
   {
     "id": "project-prediction-des-passages-aux-urgences",
     "kind": "project",
-    "index": 3,
+    "index": 5,
     "label": "Prédiction des passages aux urgences",
     "domain": "Séries temporelles",
     "text": "Prédiction des passages aux urgences Prévision du flux quotidien de patients à l'hôpital Mohammed V de Meknès, pour mieux dimensionner les équipes. Sans visibilité sur l'affluence à venir, les plannings des urgences sont subis plutôt que préparés. Nettoyage de données hospitalières réelles, traitement des valeurs manquantes et feature engineering temporel : saisonnalité, jours fériés, tendances. Comparaison d'ARIMA, Prophet et LSTM sur les mêmes données, évaluée en MAE et RMSE. Python, ARIMA, Prophet, LSTM, Pandas"
@@ -34,7 +50,7 @@
   {
     "id": "project-visual-rag-tourisme-au-maroc",
     "kind": "project",
-    "index": 4,
+    "index": 6,
     "label": "Visual RAG — tourisme au Maroc",
     "domain": "Vision · RAG",
     "text": "Visual RAG — tourisme au Maroc Reconnaître un monument marocain à partir d'une photo, puis générer sa fiche touristique. Une photo de monument ne dit rien au voyageur qui ne sait pas ce qu'il regarde. Encodage des images avec CLIP, recherche du monument le plus proche dans un index vectoriel ChromaDB, puis rédaction de la fiche par un LLM local via Ollama. Un RAG visuel complet qui tourne en local, de la photo à la fiche touristique. CLIP, ChromaDB, Ollama, Python"
@@ -42,7 +58,7 @@
   {
     "id": "project-detection-de-fraude-mobile-money",
     "kind": "project",
-    "index": 5,
+    "index": 7,
     "label": "Détection de fraude Mobile Money",
     "domain": "ML non supervisé",
     "text": "Détection de fraude Mobile Money Repérer des transactions frauduleuses rares dans un jeu de données non étiqueté, par clustering. Sans étiquettes, impossible d'entraîner un classifieur : les fraudes représentent moins de 2 % des transactions. Feature engineering (ratio montant/solde, encodage cyclique de l'heure, transformations log, standardisation), choix de k par silhouette, coude et stabilité des clusters. Un score d'anomalie normalisé par cluster et des règles d'alerte explicables, évaluées en précision et rappel. scikit-learn, K-means, Pandas, Seaborn"
@@ -50,7 +66,7 @@
   {
     "id": "project-ensam-market",
     "kind": "project",
-    "index": 6,
+    "index": 8,
     "label": "ENSAM Market",
     "domain": "Web · PHP",
     "text": "ENSAM Market Marketplace d'achat et de vente entre étudiants de l'ENSAM Meknès. Les ventes entre étudiants se faisaient de groupe en groupe, sans historique ni recherche possible. Application PHP / MySQL complète : comptes, annonces, recherche, messagerie et back-office. Une place de marché interne à l'école, développée de la base de données à l'interface. PHP, MySQL, HTML/CSS, JavaScript"
@@ -278,5 +294,13 @@
     "domain": "Data & Langages",
     "level": 3,
     "text": "Java / C / PHP. Data & Langages."
+  },
+  {
+    "id": "skill-typescript",
+    "kind": "skill",
+    "label": "TypeScript",
+    "domain": "Data & Langages",
+    "level": 3,
+    "text": "TypeScript. Data & Langages."
   }
 ]

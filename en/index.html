@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ange Bado: data, AI and a soft spot for cybersecurity</title>
+  <meta name="description" content="Yipenè Ange Cenacle BADO, AI/ML engineer at GO AI CORP and engineering student in Data Science & AI at ENSAM Meknès. Data collection, OCR, LLMs and RAG, computer vision." />
+  <meta property="og:title" content="Ange Bado: data, AI and a soft spot for cybersecurity" />
+  <meta property="og:description" content="AI/ML engineer at GO AI CORP, engineering student at ENSAM Meknès." />
+  <meta property="og:image" content="https://ange735.github.io/assets/photo.jpg" />
+  <link rel="alternate" hreflang="fr" href="https://ange735.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://ange735.github.io/en/" />
+  <script>
+    /* thème appliqué avant l'affichage, pour éviter un flash */
+    (function () {
+      var r = document.documentElement, t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      r.dataset.theme = t;
+      r.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <a href="#projets" class="skip">Skip to content</a>
+
+
+  <header class="top">
+    <a href="#" class="top__sig hand" aria-label="Ange Bado, back to top">Ange&nbsp;B.</a>
+    <button class="top__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">menu</button>
+    <nav class="top__nav" id="nav" aria-label="Sections">
+      <a href="#projets">Projects</a>
+      <a href="#carte">Map</a>
+      <a href="#parcours">Background</a>
+      <a href="#cyber">Cyber</a>
+      <a href="#contact" class="top__contact">Contact</a>
+    </nav>
+    <a class="top__lang" href="../" hreflang="fr" lang="fr" aria-label="FR, version française">FR</a>
+    <button class="top__theme" id="theme" type="button" aria-label="Switch to night mode">
+      <span class="top__theme-ico" aria-hidden="true"></span><span id="themeLabel">night</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= ACCUEIL ================= -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__hello hand">Hi, I'm</p>
+        <h1 class="hero__name">
+          <span class="w"><span>Ange</span></span>
+          <span class="w w--2"><span>Bado<i class="dot">.</i></span>
+            <svg class="scribble scribble--under" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M4 12 C 60 3, 120 17, 180 8 S 270 6, 296 11" />
+            </svg>
+          </span>
+        </h1>
+        <p class="hero__civil hand">
+          <svg viewBox="0 0 70 50" aria-hidden="true"><path pathLength="1" d="M66 44 C 40 46, 16 34, 10 8" /><path pathLength="1" d="M3 19 L10 6 L21 15" /></svg>
+          Yipenè Ange Cenacle BADO, for the paperwork
+        </p>
+
+        <p class="hero__lede" data-rv>
+          AI/ML engineer at <b>GO AI CORP</b> and engineering student in Data Science &amp; AI at
+          <b>ENSAM Meknès</b>. I go and get data wherever it lies around
+          (web portals, scanned PDFs, hospital records) and turn it into something
+          people can <mark>read</mark>, <mark>measure</mark> and <mark>use</mark>.
+          I also have a soft spot for
+          <a href="#cyber" class="circled">cybersecurity<svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M22 38 C 18 10, 150 2, 180 26 C 204 52, 70 72, 28 56 C 4 46, 20 16, 96 9" /></svg></a>.
+        </p>
+
+        <div class="hero__cta" data-rv style="--d:.12s">
+          <a href="#projets" class="btn btn--ink">See what I build <span aria-hidden="true">↓</span></a>
+          <a href="../assets/CV.pdf" class="btn" download>My CV <span class="mono">.pdf</span></a>
+        </div>
+      </div>
+
+      <div class="hero__desk" aria-label="Photo">
+        <figure class="polaroid" id="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="../assets/photo.jpg" alt="Portrait of Ange Bado" width="512" height="512" />
+          <figcaption class="hand">Meknès, Morocco</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ================= PROJETS ================= -->
+    <section class="section" id="projets">
+      <header class="section__head" data-rv>
+        <h2>What I build</h2>
+        <p class="section__intro">Almost every one of these projects starts with awkward data: scattered across dozens of portals, scanned, unlabelled, or downright built to deceive. I still have to get something reliable out of it.</p>
+      </header>
+
+      <article class="projet" data-rv>
+        <div class="projet__texte">
+          <h3>AFRIKOPPS</h3>
+          <p class="projet__sous">Tender and job intelligence for Africa, at GO AI CORP (2026)</p>
+          <p>African public tenders are scattered across dozens of portals, often published as scanned PDFs. AFRIKOPPS gathers them, reads them and extracts the criteria a company has to meet.</p>
+          <ul class="projet__fait">
+            <li>Over 20 scraping sources to design and maintain (ARCOP, ARMP, DGCMEF, UEMOA, BCEAO), deduplicated with a double SHA-256 fingerprint.</li>
+            <li>When the notice is a scan: Tesseract OCR, splitting the tender file, detecting signatures and stamps.</li>
+            <li>The <em>Requirement Extractor</em>: an LLM that pulls a tender's criteria out as structured JSON, measured against a reference set.</li>
+          </ul>
+          <p class="chips"><span>Python</span><span>FastAPI</span><span>Celery</span><span>Redis Streams</span><span>PostgreSQL</span><span>Tesseract</span><span>Docker</span></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon tampon--ok">in production</span>
+          <p class="croquis__titre hand">the journey of a tender</p>
+          <ol class="flux">
+            <li><b>public portals</b><span>20+ sources, several countries</span></li>
+            <li><b>scraping</b><span>deduplicated with SHA-256</span></li>
+            <li><b>OCR</b><span>if the PDF is a scan</span></li>
+            <li><b>LLM</b><span>extracts the criteria</span></li>
+            <li class="flux__fin"><b>JSON</b><span>ready for matching</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet projet--inv" data-rv>
+        <div class="projet__texte">
+          <h3>Vérif'Afrique</h3>
+          <p class="projet__sous">Check a message before you pay, at the L'Aube de l'IA hackathon (3<sup>rd</sup> prize, 2026)</p>
+          <p>A text message demanding a fine, a fake mobile money agent asking for a code: in Morocco, Benin and Burkina Faso, these messages impersonate real institutions. Before you pay, Vérif'Afrique checks whether a message really matches the official channels of the institution it names.</p>
+          <ul class="projet__fait">
+            <li>My part in the team of four: the registry of official channels for 79 institutions, each domain checked online and protected by a SHA-256 fingerprint.</li>
+            <li>The corpus of fraudulent and legitimate messages, and the evaluation: 100% detection and 0% false positives on that corpus, which is small and written by us.</li>
+            <li>Under the hood: reading the real domain behind links, OCR on screenshots, voice notes transcribed locally and an LLM for intent. All from a Telegram bot.</li>
+          </ul>
+          <p class="chips"><span>Python</span><span>Tesseract</span><span>Whisper</span><span>LLM</span><span>VirusTotal</span><span>Telegram</span></p>
+          <p><a class="lien" href="https://t.me/Verif_Afrique_Sec_bot" target="_blank" rel="noopener">Try the Telegram bot <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon tampon--ok">3<sup>rd</sup> prize</span>
+          <p class="croquis__titre hand">from message to verdict</p>
+          <ol class="flux">
+            <li><b>message</b><span>SMS, screenshot, voice note</span></li>
+            <li><b>extraction</b><span>links, numbers, institution</span></li>
+            <li><b>registry</b><span>79 official institutions</span></li>
+            <li><b>analysis</b><span>real domain, reputation, LLM</span></li>
+            <li class="flux__fin"><b>verdict</b><span>safe, suspicious or malicious</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet" data-rv>
+        <div class="projet__texte">
+          <h3>Phantom Imports</h3>
+          <p class="projet__sous">A guardrail for AI coding agents, at the Kiroween hackathon (2026)</p>
+          <p>AI coding agents sometimes make up package names that don't exist, and attackers publish malicious code under those names. Phantom Imports sits in front of the agent: before every npm or PyPI install, it returns ALLOW, REVIEW or BLOCK, with the reason and the evidence.</p>
+          <ul class="projet__fait">
+            <li>My piece of the engine, the Eye: static analysis of a package's code (install scripts, network calls, access to secrets, obfuscation), without ever installing or running it.</li>
+            <li>The “autopsy” page for a verdict: a haunted house where a room lights up for each behaviour found. I also deployed the demo on Vercel.</li>
+            <li>Out of our 23 phantom names, Phantom Imports blocks 23. OSV flagged none of them.</li>
+          </ul>
+          <p class="chips"><span>TypeScript</span><span>Kiro</span><span>MCP</span><span>Vitest</span><span>fast-check</span><span>Vercel</span></p>
+          <p class="liens"><a class="lien" href="https://github.com/Hackaton-hub/kiro" target="_blank" rel="noopener">See the code <span aria-hidden="true">↗</span></a> <a class="lien" href="https://kiro-web-xi.vercel.app" target="_blank" rel="noopener">The demo <span aria-hidden="true">↗</span></a> <a class="lien" href="https://youtu.be/ZnSy3zF4Lvk" target="_blank" rel="noopener">The video <span aria-hidden="true">↗</span></a> <a class="lien" href="https://dev.to/cedrickonkobo/my-ai-agent-tried-to-install-a-package-that-should-not-exist-so-we-built-a-guard-with-kiro-3edc" target="_blank" rel="noopener">The article on DEV <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon">competition prototype</span>
+          <p class="croquis__titre hand">before every install</p>
+          <ol class="flux">
+            <li><b>AI agent</b><span>wants to install a package</span></li>
+            <li><b>Kiro hook</b><span>intercepts the command</span></li>
+            <li><b>organs</b><span>registry, OSV, Eye…</span></li>
+            <li><b>judge</b><span>readable rules</span></li>
+            <li class="flux__fin"><b>verdict</b><span>ALLOW, REVIEW or BLOCK</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet projet--inv" data-rv>
+        <div class="projet__texte">
+          <h3>SEHHA</h3>
+          <p class="projet__sous">AI medical triage engine, for the Youth Nexus Cyber AI Challenge (2026)</p>
+          <p>In the emergency room, deciding where a patient should go takes a clinical interview, while some warning signs can't wait. I built SEHHA, the AI engine of a hospital platform, to help with that triage.</p>
+          <ul class="projet__fait">
+            <li>An LLM agent runs the interview, adapts it to the reason for the visit and stores the answers as JSON.</li>
+            <li>Triage on the CCMU scale, from 1 to 5, backed by RAG over medical protocols. A warning sign short-circuits everything else.</li>
+            <li>A confidence score, human validation when in doubt, and automatic fallback from Groq to Ollama if the cloud stops responding.</li>
+          </ul>
+          <p class="chips"><span>Python</span><span>LLM</span><span>RAG</span><span>ChromaDB</span><span>Sentence-Transformers</span><span>Groq</span><span>Ollama</span></p>
+          <p><a class="lien" href="https://github.com/Ange735/sehha" target="_blank" rel="noopener">See the code <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon">competition prototype</span>
+          <p class="croquis__titre hand">from patient to referral</p>
+          <ol class="flux">
+            <li><b>patient</b><span>describes how they feel</span></li>
+            <li><b>LLM interview</b><span>tailored questions</span></li>
+            <li><b>RAG</b><span>medical protocols</span></li>
+            <li><b>CCMU 1 → 5</b><span>with a confidence score</span></li>
+            <li class="flux__fin"><b>referral</b><span>teleconsultation, doctor, emergency</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="projet" data-rv>
+        <div class="projet__texte">
+          <h3>Smart Blind Assistant</h3>
+          <p class="projet__sous">Mobile assistance for visually impaired people, ongoing academic project</p>
+          <p>Finding an object at home, getting your bearings in a room, avoiding an obstacle: everyday things that need help when you can't see well. The app describes out loud what the camera sees.</p>
+          <ul class="projet__fait">
+            <li>A Flutter app connected to a FastAPI backend, with images and text processed in real time.</li>
+            <li>Detection and classification of the objects in the scene, then a spoken description of the surroundings.</li>
+            <li>Speech recognition and synthesis: everything works by voice, hands-free.</li>
+          </ul>
+          <p class="chips"><span>Flutter</span><span>FastAPI</span><span>OpenCV</span><span>NLP</span><span>STT / TTS</span></p>
+          <p><a class="lien" href="https://github.com/Ange735/Smart_Blind_Assistant" target="_blank" rel="noopener">See the code <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="croquis">
+          <span class="tampon tampon--wip">in development</span>
+          <p class="croquis__titre hand">from camera to voice</p>
+          <ol class="flux">
+            <li><b>camera</b><span>the phone films</span></li>
+            <li><b>detection</b><span>objects in the scene</span></li>
+            <li><b>description</b><span>put into sentences</span></li>
+            <li class="flux__fin"><b>voice</b><span>read to the user</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <div class="autres" data-rv>
+        <h3 class="autres__titre">Other projects</h3>
+        <ul>
+          <li>
+            <a href="https://github.com/Ange735/Prediction_PassageAuxUrgences" target="_blank" rel="noopener">
+              <span class="autres__t">ER visit forecasting</span>
+              <span class="autres__n">Mohammed V Hospital in Meknès. Real hospital data, seasonality and public holidays, then ARIMA, Prophet and LSTM compared on MAE and RMSE.</span>
+              <span class="autres__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Ange735/visual-rag-tourisme-maroc" target="_blank" rel="noopener">
+              <span class="autres__t">Visual RAG, tourism in Morocco</span>
+              <span class="autres__n">A photo of a monument, CLIP to recognise it, ChromaDB to find it, and a local LLM (Ollama) to write its fact sheet.</span>
+              <span class="autres__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Ange735/mobile-money-fraude-kmeans" target="_blank" rel="noopener">
+              <span class="autres__t">Mobile Money fraud detection</span>
+              <span class="autres__n">8,130 unlabelled transactions, fewer than 2% of them fraudulent. K-means, an anomaly score per cluster and explainable alert rules.</span>
+              <span class="autres__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Ange735/E_Com_Dev" target="_blank" rel="noopener">
+              <span class="autres__t">ENSAM Market</span>
+              <span class="autres__n">A marketplace for ENSAM Meknès students, in PHP and MySQL. The least AI project on the list.</span>
+              <span class="autres__a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CARTE ================= -->
+    <section class="section" id="carte">
+      <header class="section__head" data-rv>
+        <h2>My skills, as seen by a model</h2>
+        <p class="section__intro">I encoded the description of each tool with a sentence model, then projected everything into two dimensions: two tools close together do the same kind of job. Each project then sits in the middle of the tools it uses. (A change from a wall of logos.)</p>
+      </header>
+
+      <div class="carte" data-rv>
+        <p class="carte__aide">Hover over or tap a point, a domain or a project to see what's connected.</p>
+        <div class="carte__plot">
+          <svg id="carteSvg" viewBox="0 0 1000 600" role="img" aria-label="Scatter plot: projects and skills projected in two dimensions"></svg>
+          <div class="carte__tip" id="carteTip" hidden></div>
+        </div>
+        <div class="carte__cote">
+          <div>
+            <h3 class="carte__k">Domains and tools</h3>
+            <ul class="carte__legende" id="carteLegende"></ul>
+          </div>
+          <div>
+            <h3 class="carte__k">Projects</h3>
+            <ol class="carte__projets" id="carteProjets"></ol>
+          </div>
+        </div>
+        <p class="carte__src mono" id="carteSrc"></p>
+      </div>
+    </section>
+
+    <!-- ================= PARCOURS ================= -->
+    <section class="section" id="parcours">
+      <header class="section__head" data-rv>
+        <h2>Where I come from</h2>
+        <p class="section__intro">Born in Burkina Faso, studying in Morocco since 2023. French is my native language; my English is intermediate.</p>
+      </header>
+
+      <ol class="frise" id="frise">
+        <li class="frise__trait" aria-hidden="true"><i id="friseFill"></i></li>
+        <li data-rv>
+          <p class="frise__date hand">Nov. 2026</p>
+          <div>
+            <h3>3<sup>rd</sup> prize, Technology &amp; AI Hackathon, L'Aube de l'IA <span class="pastille pastille--or">award</span></h3>
+            <p class="frise__lieu">HESTIM Casablanca, with Vérif'Afrique</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">Jul. 2026 → today</p>
+          <div>
+            <h3>AI/ML Engineer <span class="pastille">job</span></h3>
+            <p class="frise__lieu">GO AI CORP, Meknès</p>
+            <p>The AFRIKOPPS project: multi-country collection, OCR, LLM extraction, a compliance engine for tenders. Multi-tenant PostgreSQL architecture, a Redis Streams bus, Celery queues. All of it through pull requests, code review and integration tests.</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">2025 → 2028</p>
+          <div>
+            <h3>Engineering degree, Data Science &amp; Artificial Intelligence <span class="pastille">school</span></h3>
+            <p class="frise__lieu">ENSAM Meknès, 2<sup>nd</sup> year</p>
+            <p>Machine learning, deep learning, computer vision, NLP, time series, databases, web development.</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">2025</p>
+          <div>
+            <h3>1<sup>st</sup> prize, Data AI Competition <span class="pastille pastille--or">award</span></h3>
+            <p class="frise__lieu">GO AI ACADEMY</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">2025 → today</p>
+          <div>
+            <h3>IT team, CEEAM <span class="pastille">volunteer</span></h3>
+            <p class="frise__lieu">ENSAM Meknès</p>
+            <p>I built and deployed the student association's website.</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">2025 → 2026</p>
+          <div>
+            <h3>Communications lead, AEBM <span class="pastille">volunteer</span></h3>
+            <p class="frise__lieu">Meknès</p>
+            <p>I made the posters and handled communication around events.</p>
+          </div>
+        </li>
+        <li data-rv>
+          <p class="frise__date hand">2023 → 2025</p>
+          <div>
+            <h3>DEUST in Mathematics, Computer Science and Physics <span class="pastille">school</span></h3>
+            <p class="frise__lieu">Faculty of Sciences and Techniques, Fès</p>
+            <p>The basics: mathematics, algorithms, programming.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="certifs" data-rv>
+        <h3 class="certifs__k">Certifications</h3>
+        <ul>
+          <li><b>Machine Learning Specialization</b><span>Andrew Ng, Stanford and Coursera, 2026</span></li>
+          <li><b>Mathematics for Machine Learning and Data Science</b><span>DeepLearning.AI and Coursera, 2025</span></li>
+          <li><b>Data Science &amp; AI</b><span>GO AI ACADEMY, 2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CYBER ================= -->
+    <section class="section section--cyber" id="cyber">
+      <div class="cyber" data-rv>
+        <div class="cyber__texte">
+          <p class="cyber__k mono">$ cat soft-spot.txt</p>
+          <h2>And where does cybersecurity fit in?</h2>
+          <p>Next to data and AI, it's the subject I'm most drawn to. I haven't made it my job, but it keeps coming back in what I build, more and more:</p>
+          <ul class="cyber__liste">
+            <li><b>Vérif'Afrique.</b> Unmasking messages that impersonate a bank or a government office: the real domain behind links, homoglyphs, an official registry protected against tampering.</li>
+            <li><b>Phantom Imports.</b> Stopping an AI agent from installing a made-up or booby-trapped package, by analysing its code without ever running it.</li>
+            <li><b>Mobile Money fraud.</b> Spotting fewer than 2% fraudulent transactions among 8,130, with no labels to learn from.</li>
+            <li><b>SEHHA.</b> Planning a local LLM as a backup, so triage keeps working if the cloud goes down. Built for the Youth Nexus Cyber AI Challenge.</li>
+            <li><b>AFRIKOPPS.</b> Deduplicating with SHA-256 fingerprints, and detecting signatures and stamps on scanned documents.</li>
+          </ul>
+        </div>
+
+        <div class="cesar" id="cesar">
+          <p class="cesar__titre mono">// little game</p>
+          <p class="cesar__regle">Here's my email address, encrypted with a Caesar cipher. Find the shift. In a hurry? It's in plain text just below.</p>
+          <p class="cesar__texte mono" id="cesarTexte"></p>
+          <label class="cesar__reglage mono">
+            <span>shift: <b id="cesarVal">0</b></span>
+            <input type="range" id="cesarKey" min="0" max="25" value="0" />
+          </label>
+          <div class="cesar__bas">
+            <button type="button" class="cesar__btn mono" id="cesarSolve">I give up</button>
+            <span role="status"><span class="cesar__ok hand" id="cesarOk" hidden>decrypted, well done!</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div data-rv>
+        <p class="section__note hand">an internship, a project or just a question</p>
+        <h2 class="contact__titre">Shall we talk?</h2>
+        <a class="contact__mail" href="mailto:baocenacle80@gmail.com">baocenacle80@gmail.com</a>
+        <ul class="contact__liens">
+          <li><a href="https://github.com/Ange735" target="_blank" rel="noopener">GitHub <span class="mono">@Ange735</span></a></li>
+          <li><a href="https://www.linkedin.com/in/ange-bado" target="_blank" rel="noopener">LinkedIn <span class="mono">/in/ange-bado</span></a></li>
+          <li><a href="../assets/CV.pdf" download>CV <span class="mono">.pdf</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <a href="#">back to top ↑</a>
+  </footer>
+
+  <script src="../js/carte-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
